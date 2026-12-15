@@ -35,10 +35,10 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
-      - name: Setup Go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      - name: Setup tools
+        uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
         with:
-          go-version: "1.27"
+          install_args: go goreleaser
 
       - name: Set release notes
         run: |
@@ -47,10 +47,6 @@ jobs:
           echo "GORELEASER_RELEASE_NOTES=${RELEASE_NOTES_FILE}" >> "${GITHUB_ENV}"
 
       - name: Run GoReleaser
-        uses: goreleaser/goreleaser-action@a4f02ab5355a589de60d917a659ce617ed19b3de # v7.3.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          # renovate: datasource=github-releases depName=goreleaser/goreleaser versioning=semver
-          version: "v2.19.0"
-          args: release --clean --release-notes="${{ env.GORELEASER_RELEASE_NOTES }}"
+        run: goreleaser release --clean --release-notes="${{ env.GORELEASER_RELEASE_NOTES }}"
