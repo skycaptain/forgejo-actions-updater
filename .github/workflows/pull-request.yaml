@@ -27,8 +27,6 @@ jobs:
 
       - name: Setup tools
         uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
-        with:
-          install_args: go python prek
 
       - name: Run prek
         uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
@@ -43,8 +41,6 @@ jobs:
 
       - name: Setup tools
         uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
-        with:
-          install_args: go goreleaser
 
       - name: Run GoReleaser
         run: goreleaser release --clean --snapshot
@@ -57,8 +53,6 @@ jobs:
 
       - name: Setup tools
         uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
-        with:
-          install_args: go
 
       - name: Run tests
         run: go test -v ./...
